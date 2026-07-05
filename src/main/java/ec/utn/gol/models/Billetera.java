@@ -28,4 +28,6 @@ public class Billetera {
     public void setSaldo(BigDecimal saldo) { this.saldo = saldo; }
     public String getNombreUsuario() { return nombreUsuario; }
     public void setNombreUsuario(String nombreUsuario) { this.nombreUsuario = nombreUsuario; }
+    
+    //prueba de clonado
 }
