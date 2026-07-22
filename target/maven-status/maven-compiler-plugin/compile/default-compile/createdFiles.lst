@@ -1,0 +1,15 @@
+ec\utn\gol\services\BilleteraService.class
+ec\utn\gol\resources\ReporteResource.class
+ec\utn\gol\models\Billetera.class
+ec\utn\gol\models\BonoDiario.class
+ec\utn\gol\resources\AuthResource.class
+ec\utn\gol\filters\CorsFilter.class
+ec\utn\gol\models\Transaccion.class
+ec\utn\gol\JakartaRestConfiguration.class
+ec\utn\gol\resources\PrediccionResource.class
+ec\utn\gol\resources\JakartaEE10Resource.class
+ec\utn\gol\services\PrediccionService.class
+ec\utn\gol\resources\BilleteraResource.class
+ec\utn\gol\resources\ApplicationConfig.class
+ec\utn\gol\config\ObjectMapperProvider.class
+ec\utn\gol\models\Prediccion.class

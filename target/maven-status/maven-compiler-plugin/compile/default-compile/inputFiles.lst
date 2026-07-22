@@ -1,0 +1,15 @@
+C:\Users\ASUS\Documents\NetBeansProjects\UTNGolCoinAPI\src\main\java\ec\utn\gol\config\ObjectMapperProvider.java
+C:\Users\ASUS\Documents\NetBeansProjects\UTNGolCoinAPI\src\main\java\ec\utn\gol\filters\CorsFilter.java
+C:\Users\ASUS\Documents\NetBeansProjects\UTNGolCoinAPI\src\main\java\ec\utn\gol\JakartaRestConfiguration.java
+C:\Users\ASUS\Documents\NetBeansProjects\UTNGolCoinAPI\src\main\java\ec\utn\gol\models\Billetera.java
+C:\Users\ASUS\Documents\NetBeansProjects\UTNGolCoinAPI\src\main\java\ec\utn\gol\models\BonoDiario.java
+C:\Users\ASUS\Documents\NetBeansProjects\UTNGolCoinAPI\src\main\java\ec\utn\gol\models\Prediccion.java
+C:\Users\ASUS\Documents\NetBeansProjects\UTNGolCoinAPI\src\main\java\ec\utn\gol\models\Transaccion.java
+C:\Users\ASUS\Documents\NetBeansProjects\UTNGolCoinAPI\src\main\java\ec\utn\gol\resources\ApplicationConfig.java
+C:\Users\ASUS\Documents\NetBeansProjects\UTNGolCoinAPI\src\main\java\ec\utn\gol\resources\AuthResource.java
+C:\Users\ASUS\Documents\NetBeansProjects\UTNGolCoinAPI\src\main\java\ec\utn\gol\resources\BilleteraResource.java
+C:\Users\ASUS\Documents\NetBeansProjects\UTNGolCoinAPI\src\main\java\ec\utn\gol\resources\JakartaEE10Resource.java
+C:\Users\ASUS\Documents\NetBeansProjects\UTNGolCoinAPI\src\main\java\ec\utn\gol\resources\PrediccionResource.java
+C:\Users\ASUS\Documents\NetBeansProjects\UTNGolCoinAPI\src\main\java\ec\utn\gol\resources\ReporteResource.java
+C:\Users\ASUS\Documents\NetBeansProjects\UTNGolCoinAPI\src\main\java\ec\utn\gol\services\BilleteraService.java
+C:\Users\ASUS\Documents\NetBeansProjects\UTNGolCoinAPI\src\main\java\ec\utn\gol\services\PrediccionService.java
