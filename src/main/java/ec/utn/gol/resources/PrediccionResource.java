@@ -7,6 +7,8 @@ import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.*;
 import java.math.BigDecimal;
 import java.util.Map;
+import ec.utn.gol.security.Autenticado;
+import ec.utn.gol.security.SoloAdmin;
 
 @Path("/predicciones")
 @Produces(MediaType.APPLICATION_JSON)
@@ -17,6 +19,7 @@ public class PrediccionResource {
     private PrediccionService prediccionService;
 
     @POST
+    @Autenticado
     public Response crearPrediccion(Map<String, String> body) {
         try {
             Long billeteraId = Long.parseLong(body.get("billeteraId"));
@@ -40,6 +43,7 @@ public class PrediccionResource {
 
     @GET
     @Path("/billetera/{billeteraId}")
+    @Autenticado
     public Response getPredicciones(@PathParam("billeteraId") Long billeteraId) {
         return Response.ok(prediccionService.getPrediccionesByBilletera(billeteraId)).build();
     }
