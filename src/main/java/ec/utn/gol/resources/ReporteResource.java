@@ -1,5 +1,6 @@
 package ec.utn.gol.resources;
 
+import ec.utn.gol.security.SoloAdmin;
 import ec.utn.gol.services.*;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
@@ -9,6 +10,7 @@ import java.util.List;
 import java.util.Map;
 
 @Path("/reportes")
+@SoloAdmin
 @Produces(MediaType.APPLICATION_JSON)
 public class ReporteResource {
 
