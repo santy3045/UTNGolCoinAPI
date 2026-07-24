@@ -44,10 +44,6 @@ public class PrediccionResource {
     public Response crearPrediccion(Map<String, String> body) {
         try {
             Long billeteraId = Long.parseLong(body.get("billeteraId"));
-            Long partidoId = Long.parseLong(body.get("partidoId"));
-            String pronostico = body.get("pronostico");
-            BigDecimal monto = new BigDecimal(body.get("monto"));
-            String fechaHoraPartido = body.get("fechaHoraPartido");
 
             Billetera billetera = billeteraService.getBilleteraById(billeteraId);
             if (billetera == null) {
@@ -58,6 +54,10 @@ public class PrediccionResource {
                 return acceso;
             }
 
+            Long partidoId = Long.parseLong(body.get("partidoId"));
+            String pronostico = body.get("pronostico");
+            BigDecimal monto = new BigDecimal(body.get("monto"));
+            String fechaHoraPartido = body.get("fechaHoraPartido");
             Prediccion p = prediccionService.crearPrediccion(billeteraId, partidoId, pronostico, monto, fechaHoraPartido);
             return Response.status(Response.Status.CREATED).entity(p).build();
         } catch (IllegalArgumentException e) {
@@ -74,8 +74,12 @@ public class PrediccionResource {
             return Response.status(Response.Status.BAD_REQUEST)
                     .entity("resultadoReal es requerido para liquidar predicciones").build();
         }
-        prediccionService.liquidarPredicciones(partidoId, resultadoReal);
-        return Response.ok("Predicciones liquidadas").build();
+        try {
+            prediccionService.liquidarPredicciones(partidoId, resultadoReal);
+            return Response.ok("Predicciones liquidadas").build();
+        } catch (IllegalArgumentException e) {
+            return Response.status(Response.Status.BAD_REQUEST).entity(e.getMessage()).build();
+        }
     }
 
     @GET
