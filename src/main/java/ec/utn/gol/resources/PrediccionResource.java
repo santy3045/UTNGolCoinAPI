@@ -10,10 +10,12 @@ import java.util.Map;
 import ec.utn.gol.security.Autenticado;
 import ec.utn.gol.security.SoloAdmin;
 import jakarta.ws.rs.container.ContainerRequestContext;
+import jakarta.enterprise.context.RequestScoped;
 
 @Path("/predicciones")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
+@RequestScoped
 public class PrediccionResource {
 
     @Inject

@@ -8,11 +8,13 @@ import jakarta.ws.rs.core.*;
 import java.util.List;
 import java.util.Map;
 import ec.utn.gol.security.Autenticado;
+import jakarta.enterprise.context.RequestScoped;
 import jakarta.ws.rs.container.ContainerRequestContext;
 
 @Path("/billeteras")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
+@RequestScoped
 public class BilleteraResource {
 
     @Inject
