@@ -1,4 +1,5 @@
 package ec.utn.gol.services;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -20,6 +21,7 @@ public class BilleteraService {
         if (existente != null) {
             throw new IllegalArgumentException("Ya existe una billetera para este usuario");
         }
+
         Billetera b = new Billetera();
         b.setUsuarioId(usuarioId);
         b.setNombreUsuario(nombreUsuario);
@@ -62,7 +64,6 @@ public class BilleteraService {
                 .setParameter("bid", billeteraId)
                 .setParameter("fecha", hoy)
                 .getResultList();
-
         if (!bonos.isEmpty()) return false;
 
         b.setSaldo(b.getSaldo().add(BigDecimal.ONE));
@@ -83,37 +84,41 @@ public class BilleteraService {
         return true;
     }
 
-   public BigDecimal getTotalCirculacion() {
+    public BigDecimal getTotalCirculacion() {
         return em.createQuery(
-            "SELECT COALESCE(SUM(b.saldo), 0) FROM Billetera b", BigDecimal.class)
-            .getSingleResult();
-    }
-
-// RF21 — ranking ordenado por saldo y por aciertos (predicciones GANADA)
-public List<Map<String, Object>> getRanking() {
-    List<Billetera> billeteras = em.createQuery("SELECT b FROM Billetera b", Billetera.class)
-            .getResultList();
-
-    List<Map<String, Object>> resultado = new ArrayList<>();
-    for (Billetera b : billeteras) {
-        Long aciertos = em.createQuery(
-                "SELECT COUNT(p) FROM Prediccion p WHERE p.billeteraId = :bid AND p.estado = 'GANADA'", Long.class)
-                .setParameter("bid", b.getId())
+                "SELECT COALESCE(SUM(b.saldo), 0) FROM Billetera b", BigDecimal.class)
                 .getSingleResult();
-
-        Map<String, Object> entry = new HashMap<>();
-        entry.put("nombreUsuario", b.getNombreUsuario());
-        entry.put("saldo", b.getSaldo());
-        entry.put("aciertos", aciertos);
-        resultado.add(entry);
     }
+
+    // RF21 — ranking ordenado por saldo y por aciertos (predicciones GANADA)
+    public List<Map<String, Object>> getRanking() {
+        List<Billetera> billeteras = em.createQuery("SELECT b FROM Billetera b", Billetera.class)
+                .getResultList();
+
+        List<Map<String, Object>> resultado = new ArrayList<>();
+        for (Billetera b : billeteras) {
+            Long aciertos = em.createQuery(
+                    "SELECT COUNT(p) FROM Prediccion p WHERE p.billeteraId = :bid AND p.estado = 'GANADA'", Long.class)
+                    .setParameter("bid", b.getId())
+                    .getSingleResult();
+
+            Map<String, Object> entry = new HashMap<>();
+            entry.put("nombreUsuario", b.getNombreUsuario());
+            entry.put("saldo", b.getSaldo());
+            entry.put("aciertos", aciertos);
+            resultado.add(entry);
+        }
 
         resultado.sort((a, bb) -> {
             int cmpSaldo = ((BigDecimal) bb.get("saldo")).compareTo((BigDecimal) a.get("saldo"));
             if (cmpSaldo != 0) return cmpSaldo;
-                return ((Long) bb.get("aciertos")).compareTo((Long) a.get("aciertos"));
+            return ((Long) bb.get("aciertos")).compareTo((Long) a.get("aciertos"));
         });
 
         return resultado;
+    }
+
+    public Billetera getBilleteraById(Long id) {
+        return em.find(Billetera.class, id);
     }
 }
