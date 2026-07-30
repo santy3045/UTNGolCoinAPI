@@ -3,32 +3,36 @@ package ec.utn.gol.resources;
 import ec.utn.gol.models.*;
 import ec.utn.gol.services.*;
 import jakarta.inject.Inject;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.*;
 import java.util.List;
 import java.util.Map;
 import ec.utn.gol.security.Autenticado;
-import jakarta.enterprise.context.RequestScoped;
-import jakarta.ws.rs.container.ContainerRequestContext;
 
 @Path("/billeteras")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
-@RequestScoped
 public class BilleteraResource {
 
     @Inject
     private BilleteraService billeteraService;
 
     @Context
-    private ContainerRequestContext requestContext;
+    private HttpServletRequest servletRequest;
 
+    // RF25 — @Autenticado solo exige un JWT válido, no que el recurso pedido
+    // sea del dueño del token: sin esto, cualquier usuario autenticado podía
+    // leer/mover el saldo de cualquier otro usuario cambiando el id en la URL.
+    // Lee usuarioId/rol de atributos del HttpServletRequest (seteados por
+    // JwtAuthFilter), no de ContainerRequestContext (ver JwtAuthFilter para
+    // el porqué del cambio).
     private Response verificarPropietario(Long usuarioIdDueño) {
-        String rol = (String) requestContext.getProperty("rol");
+        String rol = (String) servletRequest.getAttribute("rol");
         if ("admin".equals(rol)) {
             return null;
         }
-        String usuarioIdToken = (String) requestContext.getProperty("usuarioId");
+        String usuarioIdToken = (String) servletRequest.getAttribute("usuarioId");
         if (usuarioIdDueño == null || usuarioIdToken == null || !usuarioIdToken.equals(String.valueOf(usuarioIdDueño))) {
             return Response.status(Response.Status.FORBIDDEN)
                     .entity(Map.of("mensaje", "No tenés permiso para acceder a este recurso"))
